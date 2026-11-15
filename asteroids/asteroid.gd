@@ -4,7 +4,7 @@ var onready_completed:bool = false
 
 func _ready():
 	if rp_roidpersist:
-		OS.kill(OS.get_process_id())
+		ModLoader._savedObjects[0].main_modmain.log_double_load_error(get_script().resource_path)
 	rp_roidpersist = true
 	pointersRP = ModLoader._savedObjects[0]
 	pointersRP.ConfigDriver.__establish_connection("rp_persisttoep_UV",self)
